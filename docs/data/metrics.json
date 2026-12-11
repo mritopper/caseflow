@@ -1,0 +1,148 @@
+{
+ "seed": 7,
+ "events_total": 37931,
+ "events_test": 11417,
+ "fraud_rate_test": 0.026,
+ "train_days": 42,
+ "test_days": 18,
+ "review_budget_minutes": 4320,
+ "review_minutes_per_day": 240,
+ "alert_rate": 0.05,
+ "alerts": 570,
+ "cases": 297,
+ "alert_to_case_compression": 0.479,
+ "largest_case_alerts": 25,
+ "max_entity_degree": 25,
+ "pr_auc": {
+  "champion_logreg": 0.89,
+  "challenger_gbm": 0.936,
+  "rules": 0.116
+ },
+ "queues": {
+  "status_quo_rules": {
+   "units_reviewed": 288,
+   "alerts_reviewed": 288,
+   "alert_precision": 0.125,
+   "fraud_dollars_per_review_hour": 271.77,
+   "minutes_used": 4320,
+   "unit_precision": 0.125,
+   "fraud_dollars_caught": 19567.79,
+   "fraud_dollar_recall": 0.13,
+   "fraud_event_recall": 0.121,
+   "rings_touched": 24,
+   "ring_coverage": 0.436,
+   "good_accounts_touched": 249
+  },
+  "ml_tickets": {
+   "units_reviewed": 288,
+   "alerts_reviewed": 288,
+   "alert_precision": 0.58,
+   "fraud_dollars_per_review_hour": 1705.42,
+   "minutes_used": 4320,
+   "unit_precision": 0.58,
+   "fraud_dollars_caught": 122790.2,
+   "fraud_dollar_recall": 0.814,
+   "fraud_event_recall": 0.562,
+   "rings_touched": 44,
+   "ring_coverage": 0.8,
+   "good_accounts_touched": 120
+  },
+  "ml_plus_cases": {
+   "units_reviewed": 198,
+   "alerts_reviewed": 468,
+   "alert_precision": 0.583,
+   "fraud_dollars_per_review_hour": 1887.06,
+   "minutes_used": 4320,
+   "unit_precision": 0.187,
+   "fraud_dollars_caught": 135868.12,
+   "fraud_dollar_recall": 0.901,
+   "fraud_event_recall": 0.919,
+   "rings_touched": 47,
+   "ring_coverage": 0.855,
+   "good_accounts_touched": 179
+  }
+ },
+ "per_lob": {
+  "digital_purchases": {
+   "events": 6220,
+   "fraud_rate": 0.0191,
+   "pr_auc_champion": 0.936,
+   "pr_auc_challenger": 0.96,
+   "pr_auc_rules": 0.192,
+   "precision_at_alert_rate_champion": 0.37,
+   "precision_at_alert_rate_rules": 0.196
+  },
+  "online_store": {
+   "events": 4285,
+   "fraud_rate": 0.0334,
+   "pr_auc_champion": 0.884,
+   "pr_auc_challenger": 0.928,
+   "pr_auc_rules": 0.099,
+   "precision_at_alert_rate_champion": 0.589,
+   "precision_at_alert_rate_rules": 0.07
+  },
+  "repair_claims": {
+   "events": 912,
+   "fraud_rate": 0.0384,
+   "pr_auc_champion": 0.72,
+   "pr_auc_challenger": 0.849,
+   "pr_auc_rules": 0.147,
+   "precision_at_alert_rate_champion": 0.533,
+   "precision_at_alert_rate_rules": 0.133
+  }
+ },
+ "coefficients": [
+  {
+   "feature": "log_amount",
+   "weight": 1.872
+  },
+  {
+   "feature": "log_account_age",
+   "weight": -0.14
+  },
+  {
+   "feature": "new_account",
+   "weight": 0.399
+  },
+  {
+   "feature": "new_device",
+   "weight": 0.735
+  },
+  {
+   "feature": "addr_changed_48h",
+   "weight": 0.544
+  },
+  {
+   "feature": "geo_mismatch",
+   "weight": 0.419
+  },
+  {
+   "feature": "burst_count",
+   "weight": 0.773
+  },
+  {
+   "feature": "log_accts_per_device",
+   "weight": 0.792
+  },
+  {
+   "feature": "log_accts_per_payment",
+   "weight": 0.685
+  },
+  {
+   "feature": "log_accts_per_address",
+   "weight": -0.321
+  },
+  {
+   "feature": "lob=digital_purchases",
+   "weight": 0.192
+  },
+  {
+   "feature": "lob=online_store",
+   "weight": -0.481
+  },
+  {
+   "feature": "lob=repair_claims",
+   "weight": 0.493
+  }
+ ]
+}

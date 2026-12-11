@@ -1,0 +1,22 @@
+lob: repair_claims
+display_name: Repair and warranty claims
+status: onboarding
+owner: Service operations
+mapping:
+  event_id: claim_id
+  ts: submitted_at
+  account_id: customer_ref
+  amount: claim_value
+  device_id: serial_no
+  payment_id: payout_method
+  address_id: return_address
+  account_age_days: customer_tenure_days
+  device_age_days: days_since_purchase
+  addr_change_hours: {default: 9999}
+  geo_mismatch: {default: 0}
+  burst_count: prior_claims_on_serial
+sla_hours: {P1: 8, P2: 48, P3: 120}
+uat:
+  min_non_null_rate: 0.99
+  min_precision_lift_vs_rules: 1.2
+  max_case_size: 40

@@ -1,0 +1,100 @@
+[
+ {
+  "lob": "digital_purchases",
+  "display_name": "Digital purchases and gift card redemptions",
+  "status": "live",
+  "owner": "Digital commerce risk",
+  "mapping": {
+   "event_id": "txn_id",
+   "ts": "ts",
+   "account_id": "user_id",
+   "amount": "value_usd",
+   "device_id": "device_id",
+   "payment_id": "payment_ref",
+   "address_id": "billing_addr",
+   "account_age_days": "account_tenure_days",
+   "device_age_days": "device_tenure_days",
+   "addr_change_hours": {
+    "default": 9999
+   },
+   "geo_mismatch": "ip_mismatch",
+   "burst_count": "redemptions_24h"
+  },
+  "sla_hours": {
+   "P1": 2,
+   "P2": 12,
+   "P3": 48
+  },
+  "uat": {
+   "min_non_null_rate": 0.99,
+   "min_precision_lift_vs_rules": 1.2,
+   "max_case_size": 40
+  }
+ },
+ {
+  "lob": "online_store",
+  "display_name": "Online Store orders",
+  "status": "live",
+  "owner": "Online Store fraud strategy",
+  "mapping": {
+   "event_id": "order_id",
+   "ts": "created_at",
+   "account_id": "customer_id",
+   "amount": "order_total",
+   "device_id": "device_fp",
+   "payment_id": "card_token",
+   "address_id": "ship_to",
+   "account_age_days": "acct_age_d",
+   "device_age_days": "device_age_d",
+   "addr_change_hours": "ship_chg_hrs",
+   "geo_mismatch": "geo_mismatch",
+   "burst_count": {
+    "default": 1
+   }
+  },
+  "sla_hours": {
+   "P1": 4,
+   "P2": 24,
+   "P3": 72
+  },
+  "uat": {
+   "min_non_null_rate": 0.99,
+   "min_precision_lift_vs_rules": 1.2,
+   "max_case_size": 40
+  }
+ },
+ {
+  "lob": "repair_claims",
+  "display_name": "Repair and warranty claims",
+  "status": "onboarding",
+  "owner": "Service operations",
+  "mapping": {
+   "event_id": "claim_id",
+   "ts": "submitted_at",
+   "account_id": "customer_ref",
+   "amount": "claim_value",
+   "device_id": "serial_no",
+   "payment_id": "payout_method",
+   "address_id": "return_address",
+   "account_age_days": "customer_tenure_days",
+   "device_age_days": "days_since_purchase",
+   "addr_change_hours": {
+    "default": 9999
+   },
+   "geo_mismatch": {
+    "default": 0
+   },
+   "burst_count": "prior_claims_on_serial"
+  },
+  "sla_hours": {
+   "P1": 8,
+   "P2": 48,
+   "P3": 120
+  },
+  "uat": {
+   "min_non_null_rate": 0.99,
+   "min_precision_lift_vs_rules": 1.2,
+   "max_case_size": 40
+  }
+ }
+]

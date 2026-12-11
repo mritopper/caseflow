@@ -1,0 +1,22 @@
+lob: digital_purchases
+display_name: Digital purchases and gift card redemptions
+status: live
+owner: Digital commerce risk
+mapping:
+  event_id: txn_id
+  ts: ts
+  account_id: user_id
+  amount: value_usd
+  device_id: device_id
+  payment_id: payment_ref
+  address_id: billing_addr
+  account_age_days: account_tenure_days
+  device_age_days: device_tenure_days
+  addr_change_hours: {default: 9999}
+  geo_mismatch: ip_mismatch
+  burst_count: redemptions_24h
+sla_hours: {P1: 2, P2: 12, P3: 48}
+uat:
+  min_non_null_rate: 0.99
+  min_precision_lift_vs_rules: 1.2
+  max_case_size: 40

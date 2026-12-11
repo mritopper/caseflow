@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caseflow: ML-assisted fraud case management (demo)</title>
+<meta name="description" content="Prototype of a fraud and risk case management platform: ML risk scoring, entity-linked cases, investigator queue, and automated acceptance tests for onboarding new lines of business. Synthetic data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Caseflow</h1>
+    <p class="sub">ML-assisted fraud case management. Demo on synthetic data.</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="queue" aria-selected="true">Investigator queue</button>
+    <button role="tab" data-view="impact" aria-selected="false">Impact</button>
+    <button role="tab" data-view="lobs" aria-selected="false">Lines of business</button>
+    <button role="tab" data-view="about" aria-selected="false">About</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-queue" class="view">
+    <div class="filters">
+      <label>Queue
+        <select id="f-queue">
+          <option value="">All queues</option>
+          <option value="online_store">Online Store</option>
+          <option value="digital_purchases">Digital</option>
+          <option value="repair_claims">Repair claims</option>
+          <option value="cross_lob">Cross-LOB</option>
+        </select>
+      </label>
+      <label>Priority
+        <select id="f-priority">
+          <option value="">Any</option><option>P1</option><option>P2</option><option>P3</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="f-status">
+          <option value="open">Open</option>
+          <option value="">All</option>
+          <option value="decided">Decided</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="f-truth"> Show simulated ground truth</label>
+      <span id="queue-count" class="muted"></span>
+    </div>
+    <div class="split">
+      <ol id="case-list" class="case-list" aria-label="Cases"></ol>
+      <article id="case-detail" class="case-detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section id="view-impact" class="view" hidden></section>
+  <section id="view-lobs" class="view" hidden></section>
+
+  <section id="view-about" class="view prose" hidden>
+    <h2>What this is</h2>
+    <p>Caseflow is a working prototype of a fraud and risk case management platform. Three lines of business send events in their own formats. The platform maps them onto one schema, scores every event with an explainable model, links related alerts into cases through shared devices, payment methods, and addresses, and puts the cases in a prioritized queue with SLAs and plain-language reasons.</p>
+    <p>A new line of business is onboarded with a single config file. It goes live only after an automated acceptance-test suite passes. In this demo, Repair claims is the line of business being onboarded.</p>
+    <h2>How to read the demo</h2>
+    <ul>
+      <li><b>Investigator queue:</b> the top cases from an 18-day evaluation window, ordered by expected loss per minute of review. Pick a case, read the summary and reasons, and record a decision. Decisions stay in your browser and can be exported as labels for retraining.</li>
+      <li><b>Impact:</b> what the same investigator time catches under three setups: static rules, ML scoring, and ML scoring plus linked cases.</li>
+      <li><b>Lines of business:</b> each line's field mapping, SLAs, and acceptance-test results.</li>
+    </ul>
+    <h2>Data</h2>
+    <p>Everything here is simulated, with fraud patterns planted on purpose: account takeover, fraud rings that span lines of business, and repair-claim abuse. Legitimate traffic carries the same signals at lower rates. Identifiers are masked before export. No real customer data is used.</p>
+    <p>Code, product docs, and evaluation reports: <a href="https://github.com/mritopper/caseflow">github.com/mritopper/caseflow</a></p>
+  </section>
+</main>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
